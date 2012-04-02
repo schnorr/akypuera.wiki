@@ -40,7 +40,7 @@ Configuring conceptual this way is optional, but if you don't do it,
 you'll have to request conceptual to use akypuera each time you compile 
 any scripts. 
 
-### Running conceptual and launching the MPI application
+### Generating the MPI application by running conceptual
 
 After you configured and installed conceptual as previously described,
 you can run the tool with one of the conceptual examples distributed
@@ -61,20 +61,31 @@ If not, you have to specifically request for it now with a shell variable declar
 The __ncptl__ program is conceptual's parser and code generator. You
 need to specify the number of tasks that will be transformed in the
 number of MPI processes. After this command, if everything went
-well, you end up with a __a.out__ binary. To see if it is properly
+well, you end up with a __hotpotato__ binary. To see if it is properly
 linked against akypuera, check if the output of `ldd` contains
 `libaky.so`:
 
-    $ ldd ./a.out | grep libaky.so
+    $ ldd hotpotato | grep libaky.so
            libaky.so => /usr/lib/akypuera/libaky.so (0x00007f2bf647e000)
 
-If the output of ldd looks like the one above, just run your MPI
-application (the number of processes must equal the number of tasks
+If the output of ldd looks like the one above, you're all set.
+
+### Executing the MPI code to produce the traces
+
+To avoid clock desynchronization issues, you should run `rastro_timesync` right before you start your MPI application. The time reported by each host's clock is saved for later.
+
+   $ rastro_timesync `cat hostfile` > /tmp/rasto-sync
+
+Then, just run the generated MPI application as usual (the number of processes must be equal to the number of tasks
 provided as argument to ncptl):
 
-    $ mpirun -np 10 ./a.out 
+    $ mpirun -machinefile hostfile -np 10 ./hotpotato 
 
-When this command is executed, akypuera produces 10 __rastro-*.rst__ 
+And finally, save again the time reported by each host's clock using rastro_timesync (note the >> instead of >). This enables to detect and compensate any clock drift that could occur during the experiment.
+
+   $ rastro_timesync `cat hostfile` >> /tmp/rasto-sync
+
+When the MPI application is executed, akypuera produces 10 __rastro-*.rst__ 
 trace files, one per MPI process.
 
     $ ls rastro-*.rst
@@ -83,4 +94,10 @@ trace files, one per MPI process.
 
 Convert them as usual using __aky_converter__:
 
-    $ aky_converter rastro-*.rst > paje.trace
+    $ aky_converter --sync=/tmp/rasto-sync rastro-*.rst > paje.trace
+
+Also, it is probably a good idea to include the ntcpl logs into the paje trace for archival purposes as it contains precious informations about the experimental conditions experienced. For these files to be produced, you need your conceptual script to contain a log request, such as `task 0 logs elapsed_usecs as "usecs"`. Then, merge all these files into a single one:
+
+    $ ncptl-logmerge -o hotpotato.conceptual.log hotpotato-*.log
+
+Afterward, you can include it to the trace file by adding `--commentfile=hotpotato.conceptual.log` to the __aky_converter__ command line above.
