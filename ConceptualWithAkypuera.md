@@ -30,8 +30,8 @@ where you are going to install Conceptual.
 __Note__: you need to pass `-laky` __before__ `-lmpi` so the akypuera
 library can intercept the MPI calls. If you don't do that, you'll
 still be able to run the MPI application afterwards, but it will not
-be traced. You'll realize that by seeing no `rastro-*.rst` files in
-the directory where you launched the program.
+be traced. The main symptom of this error is the lack of `rastro-*.rst` 
+files in the directory where you launched the program.
 
 ### Running conceptual and launching the MPI application
 
