@@ -62,7 +62,7 @@ The __ncptl__ program is conceptual's parser and code generator. You
 need to specify the number of tasks that will be transformed in the
 number of MPI processes. After this command, if everything went
 well, you end up with a __a.out__ binary. To see if it is properly
-linked against akypuera, run `ldd` and check if the output contains
+linked against akypuera, check if the output of `ldd` contains
 `libaky.so`:
 
     $ ldd ./a.out | grep libaky.so
