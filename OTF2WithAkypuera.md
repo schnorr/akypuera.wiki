@@ -1,4 +1,4 @@
-## Configuring Akypuera to compile **otf22paje**
+## Configuring Akypuera to compile **otf22paje** (for OTF2 traces)
 
 __otf22paje__ converts trace files registered in the [Open Trace
 Format _2_](http://www.vi-hps.org/projects/score-p) to the paje's
