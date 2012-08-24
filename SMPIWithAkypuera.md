@@ -111,3 +111,23 @@ Convert them as usual using __aky_converter__:
     $ aky_converter rastro-*.rst > paje.trace
 
 And use `pj_dump` or a visualization tool to analyze the traces, such as Paje.
+
+### Note
+
+
+__aky_converter__ accepts several options (that you can check with
+__--help__). As of August 2012, here are the options:
+
+             $ ./aky_converter --help
+             Usage: aky_converter [OPTION...] {rastro-0-0.rst rastro-1-0.rst ...}
+             Converts aky trace files to the Paje file format
+
+             -b, --basic                Avoid extended events (impoverished trace file)
+             -i, --ignore-errors        Ignore aky errors
+             -l, --no-links             Don't convert links
+             -m, --comment=COMMENT      Comment is echoed to output
+             -n, --commentfile=FILE     Comments (from file) echoed to output
+             -s, --no-states            Don't convert states
+             -z, --sync=SYNC_FILE       Synchronization file (from rastro_timesync)
+             -?, --help                 Give this help list
+                 --usage                Give a short usage message
