@@ -6,37 +6,62 @@ generic file format. Generally, OTF2 files keep traces from parallel
 applications traced using
 [Score-P](http://www.vi-hps.org/projects/score-p). We detail here how
 to install Score-P (with OTF2 support) and how to configure Akypuera
-to compile __otf22paje__. The `otf22paje` tool is just born, only
+to compile __otf22paje__. The `otf22paje` tool is relatively mature, but only
 states are converted. Contact us if you need more than that (or
-implement youself and send us a patch).
+implement youself and send us a patch, thanks).
 
 ### Installing Score-P (and OTF2)
 
 Download the latest version of Score-P from the official repository
-and extract it.  As of August 2012, the current version is __1.0.2__,
-so here is the link to download (this may change without notice, so
-always check the [official Score-P download page for correct download
-links](http://www.vi-hps.org/projects/score-p):
+and extract it.  As of January 2014, the current version is __1.2.2__.
+(this may change without notice, so always check the [official Score-P
+download page for correct download
+links](http://www.vi-hps.org/projects/score-p).  We recommend using
+the version __1.2.2__ since we know it works with the current
+implementation of otf22paje. Score-P is continuously evolving, newer
+versions might break the compilation of __otf22paje__. If that
+happens, let us know (or fix yourself and send us a patch, thanks,
+again).
 
-         wget http://www.vi-hps.org/datapool/page/41/scorep-1.0.2.tar.gz
-         tar xfz scorep-1.0.2.tar.gz
-         cd scorep-1.0.2
+##### Score-P dependencies
 
-__Note:__ We recommend using the version __1.0.2__ since we know it
-works with the current implementation of otf22paje. Score-P is
-continuously evolving, newer versions might break the compilation of
-__otf22paje__. If that happens, let us know (or fix yourself and send
-us a patch).
+You'll need Opari2 (a OpenMP instrumenter) and Cube4 (a profiling file
+format) to compile Score-P. We provide here instructions considering
+the latest version of each of these (Opari2-1.1.1 and
+Cube-4.2.1). Start with Opari2, like this:
 
-Here we are installing Score-P in the _/tmp/scorep/_ directory (you
+```
+wget http://www.vi-hps.org/upload/packages/opari2/opari2-1.1.1.tar.gz
+tar xfz opari2-1.1.1.tar.gz
+cd opari2-1.1.1
+./configure --prefix=/tmp/install/
+make ; make install
+```
+
+And then with Cube, like this:
+
+```
+wget http://apps.fz-juelich.de/scalasca/releases/cube/4.2/dist/cube-4.2.1.tar.gz
+tar xfz cube-4.2.1.tar.gz
+cd cube-4.2.1
+./configure --prefix=/tmp/install/
+make ; make install
+```
+
+##### Score-P installation
+
+Here we are installing Score-P in the _/tmp/install/_ directory (you
 can change it to suit your needs). We'll need this to configure
 Akypuera in next section. So, as usual, configure, compile and install
-Score-P and related utilities:
+Score-P as usual:
 
-    ./configure --prefix=/tmp/scorep/
-    make
-    make install
-
+```
+wget http://www.vi-hps.org/upload/packages/scorep/scorep-1.2.2.tar.gz
+tar xfz scorep-1.2.2.tar.gz
+./configure --prefix=/tmp/install/ --with-opari2=/tmp/install --with-cube=/tmp/install/
+make
+make install
+```
 
 ### Compile Akypuera+otf22paje
 
@@ -45,11 +70,11 @@ Here's how to configure, compile and install akypuera with OTF2 support:
     $ git clone https://github.com/schnorr/akypuera.git
     $ mkdir -p akypuera/build
     $ cd akypuera/build
-    $ cmake -DOTF2=ON -DOTF2_PATH=/tmp/scorep/ ..
+    $ cmake -DOTF2=ON -DOTF2_PATH=/tmp/install/ ..
     $ make
     $ make install
 
-You need to replace */tmp/scorep/* by the path where you installed Score-P in
+You need to replace */tmp/install/* by the path where you installed Score-P in
 your system. Note that the cmake configuration built-in in Akypuera to
 find the Score-P installation may not work on your system. If that's the
 case, you can send us an e-mail showing the directory hierarchy of
@@ -62,7 +87,7 @@ do that using cmake, like this (supposing you are inside the build
 directory within akypuera's cloned repository and you want to install
 everything in */tmp/akypuera/*):
 
-          $ cmake -DOTF2=ON -DOTF2_PATH=/tmp/scorep/ -DCMAKE_INSTALL_PREFIX=/tmp/akypuera/ ..
+          $ cmake -DOTF2=ON -DOTF2_PATH=/tmp/install/ -DCMAKE_INSTALL_PREFIX=/tmp/akypuera/ ..
           $ make
           $ make install
 
