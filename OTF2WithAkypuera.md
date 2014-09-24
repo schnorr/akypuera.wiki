@@ -58,6 +58,7 @@ Score-P as usual:
 ```
 wget http://www.vi-hps.org/upload/packages/scorep/scorep-1.2.2.tar.gz
 tar xfz scorep-1.2.2.tar.gz
+cd scorep-1.2.2
 ./configure --prefix=/tmp/install/ --with-opari2=/tmp/install --with-cube=/tmp/install/
 make
 make install
