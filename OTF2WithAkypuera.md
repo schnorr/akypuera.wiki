@@ -10,43 +10,18 @@ to compile __otf22paje__. The `otf22paje` tool is relatively mature, but only
 states are converted. Contact us if you need more than that (or
 implement youself and send us a patch, thanks).
 
-### Installing Score-P (and OTF2)
+### Installing Score-P (with OTF2)
 
 Download the latest version of Score-P from the official repository
-and extract it.  As of January 2014, the current version is __1.2.2__.
+and extract it.  As of February 2015, the current version is __1.4__.
 (this may change without notice, so always check the [official Score-P
 download page for correct download
 links](http://www.vi-hps.org/projects/score-p).  We recommend using
-the version __1.2.2__ since we know it works with the current
+the version __1.4__ since we know it works with the current
 implementation of otf22paje. Score-P is continuously evolving, newer
 versions might break the compilation of __otf22paje__. If that
 happens, let us know (or fix yourself and send us a patch, thanks,
 again).
-
-##### Score-P dependencies
-
-You'll need Opari2 (a OpenMP instrumenter) and Cube4 (a profiling file
-format) to compile Score-P. We provide here instructions considering
-the latest version of each of these (Opari2-1.1.1 and
-Cube-4.2.1). Start with Opari2, like this:
-
-```
-wget http://www.vi-hps.org/upload/packages/opari2/opari2-1.1.1.tar.gz
-tar xfz opari2-1.1.1.tar.gz
-cd opari2-1.1.1
-./configure --prefix=/tmp/install/
-make ; make install
-```
-
-And then with Cube, like this:
-
-```
-wget http://apps.fz-juelich.de/scalasca/releases/cube/4.2/dist/cube-4.2.1.tar.gz
-tar xfz cube-4.2.1.tar.gz
-cd cube-4.2.1
-./configure --prefix=/tmp/install/
-make ; make install
-```
 
 ##### Score-P installation
 
@@ -56,9 +31,10 @@ Akypuera in next section. So, as usual, configure, compile and install
 Score-P as usual:
 
 ```
-wget http://www.vi-hps.org/upload/packages/scorep/scorep-1.2.2.tar.gz
-tar xfz scorep-1.2.2.tar.gz
-./configure --prefix=/tmp/install/ --with-opari2=/tmp/install --with-cube=/tmp/install/
+wget http://www.vi-hps.org/upload/packages/scorep/scorep-1.4.tar.gz
+tar xfz scorep-1.4.tar.gz
+cd scorep-1.4
+./configure --prefix=/tmp/install/
 make
 make install
 ```
