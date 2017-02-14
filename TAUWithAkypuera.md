@@ -18,11 +18,11 @@ Download TAU from the official repository and extract it:
          tar xfz tau.tgz
 
 After extracing the compressed tarball, you might have a different
-directory created. As of August 2012, the latest TAU version is
-**2.21.4**. So the directory created is **tau-2.21.4**. Let's
+directory created. As of February 2017, the latest TAU version is
+**2.26**. So the directory created is **tau-2.26**. Let's
 configure it and install:
 
-          cd tau-2.21.4/
+          cd tau-2.26/
           ./configure -prefix=/tmp/tau/
           make install
 
@@ -101,8 +101,8 @@ These files have to be merged in order to be used by __tau2paje__.  To
 merge and convert them to paje, execute tau_merge and tau2paje this
 way:
 
-     $ tau_merge -e events.*.edf -m merged.edf tautrace.*.trc merged.trc
-     $ tau2paje merged.trc merged.edf > tau.trace
+     $ tau_treemerge.pl
+     $ tau2paje tau.trc tau.edf > tau.trace
 
 The file __tau.trace__ will contain the converted events in the Paje
 file format.  You can use `pj_dump` or a visualization tool to analyze
