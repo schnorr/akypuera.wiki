@@ -13,11 +13,11 @@ implement youself and send us a patch, thanks).
 ### Installing Score-P (with OTF2)
 
 Download the latest version of Score-P from the official repository
-and extract it.  As of February 2015, the current version is __1.4__.
+and extract it.  As of February 2017, the current version is __3.0__.
 (this may change without notice, so always check the [official Score-P
 download page for correct download
 links](http://www.vi-hps.org/projects/score-p).  We recommend using
-the version __1.4__ since we know it works with the current
+the version __3.0__ since we know it works with the current
 implementation of otf22paje. Score-P is continuously evolving, newer
 versions might break the compilation of __otf22paje__. If that
 happens, let us know (or fix yourself and send us a patch, thanks,
@@ -31,9 +31,9 @@ Akypuera in next section. So, as usual, configure, compile and install
 Score-P as usual:
 
 ```
-wget http://www.vi-hps.org/upload/packages/scorep/scorep-1.4.tar.gz
-tar xfz scorep-1.4.tar.gz
-cd scorep-1.4
+wget http://www.vi-hps.org/upload/packages/scorep/scorep-3.0.tar.gz
+tar xfz scorep-3.0.tar.gz
+cd scorep-3.0
 ./configure --prefix=/tmp/install/
 make
 make install
