@@ -23,7 +23,7 @@ thereafter.
 
 Here's how to correctly configure akypuera with SMPI support:
 
-    $ git clone https://github.com/schnorr/akypuera.git
+    $ git clone --recursive https://github.com/schnorr/akypuera.git
     $ mkdir -p akypuera/build
     $ cd akypuera/build
     $ cmake -DTHREADED=ON -DSMPI=ON -DSMPI_PATH=/usr/local/simgrid/ ..

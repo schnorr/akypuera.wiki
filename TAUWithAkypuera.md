@@ -41,7 +41,7 @@ computer):
 Here's how to correctly configure, compile and install akypuera with
 **TAU support**:
 
-    $ git clone https://github.com/schnorr/akypuera.git
+    $ git clone --recursive https://github.com/schnorr/akypuera.git
     $ mkdir -p akypuera/build
     $ cd akypuera/build
     $ cmake -DTAU=ON -DTAU_PATH=/tmp/tau/ ..

@@ -43,7 +43,7 @@ make install
 
 Here's how to configure, compile and install akypuera with OTF2 support:
 
-    $ git clone https://github.com/schnorr/akypuera.git
+    $ git clone --recursive https://github.com/schnorr/akypuera.git
     $ mkdir -p akypuera/build
     $ cd akypuera/build
     $ cmake -DOTF2=ON -DOTF2_PATH=/tmp/install/ ..

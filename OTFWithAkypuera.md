@@ -42,7 +42,7 @@ Score-P and related utilities:
 
 Here's how to configure, compile and install akypuera with OTF support:
 
-    $ git clone https://github.com/schnorr/akypuera.git
+    $ git clone --recursive https://github.com/schnorr/akypuera.git
     $ mkdir -p akypuera/build
     $ cd akypuera/build
     $ cmake -DOTF=ON -DOTF_PATH=/tmp/otf/ ..
